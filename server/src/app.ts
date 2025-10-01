@@ -1,9 +1,6 @@
 import express, { Application } from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-
-// Load env variables
-dotenv.config();
+import rootRoutes from "./routes";
 
 const app: Application = express();
 
@@ -12,9 +9,13 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
-app.get("/", (_req, res) => {
-  res.send("API is running 🚀");
-});
+//Routes
+(async () => {
+  try {
+    app.use("/api/v1", rootRoutes);
+  } catch (err) {
+    console.log("Failed to start server", err);
+  }
+})();
 
 export default app;
